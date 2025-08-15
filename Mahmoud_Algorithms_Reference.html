@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>مرجع Algorithms الـمختصر - محمود الـتهامي</title>
+    <style>
+      body {
+        font-family: "Tahoma", "Arial", sans-serif;
+        line-height: 1.9;
+        margin: 0;
+        padding: 0;
+        background: #0b0f14;
+        color: #f1f5f9;
+      }
+      header {
+        background: #111827;
+        padding: 10px 20px;
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        border-bottom: 1px solid #1f2937;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #e5e7eb;
+        margin: 8px 0 12px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0;
+      }
+      h2 {
+        font-size: 22px;
+        border-right: 4px solid #374151;
+        padding-right: 10px;
+      }
+      h3 {
+        font-size: 18px;
+        color: #cbd5e1;
+      }
+      main {
+        padding: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+      a {
+        color: #93c5fd;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .muted {
+        color: #94a3b8;
+      }
+      .card {
+        background: #0f172a;
+        border: 1px solid #1f2937;
+        border-radius: 10px;
+        padding: 18px;
+        margin: 16px 0;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 12px;
+      }
+      pre {
+                background: #0b1220;
+        color: #e2e8f0;
+        padding: 12px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0;
+      }
+      th,
+      td {
+        border: 1px solid #1f2937;
+        padding: 8px 10px;
+        text-align: center;
+      }
+      th {
+        background: #111827;
+      }
+      .toc a {
+        display: block;
+        padding: 8px 12px;
+        background: #0f172a;
+        margin-bottom: 6px;
+        border: 1px solid #1f2937;
+        border-radius: 8px;
+      }
+      .tip {
+        background: #0b1220;
+        border-right: 4px solid #2563eb;
+      }
+      .warn {
+        background: #0b1220;
+        border-right: 4px solid #ef4444;
+      }
+      .ok {
+        background: #0b1220;
+        border-right: 4px solid #10b981;
+      }
+      .formula {
+        font-family: "Courier New", monospace;
+      }
+      footer {
+        color: #94a3b8;
+        padding: 24px;
+        text-align: center;
+        border-top: 1px solid #1f2937;
+        margin-top: 32px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>مرجع Algorithms</h1>
+      <div class="muted">
+        كل Algorithms الـلي هتحتاجها في الـمذاكرة للـITI مع الـشرح خطوة بخطوة
+        وComplexity الـTime والـSpace
+        <br />
+        متنساش تدعيلي بالـتوفيق و تابعني على:
+        <br />
+        <a
+          href="http://www.linkedin.com/in/mahmoud-el-tohamy
+
+"
+          >LinkedIn Profile</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="card">
+        <h2 id="toc">Agenda</h2>
+        <div class="grid toc">
+          <a href="#principles">مبادئ عامة لاختيار الــAlgorithm</a>
+          <a href="#complexity">جدول الــcomplexity</a>
+          <a href="#sorting">خوارزميات الـSorting</a>
+          <a href="#searching">خوارزميات الـSearching في الـArrays</a>
+          <a href="#graph-traversal">BFS و DFS</a>
+          <a href="#shortest">أقصر مسار في الـجراف</a>
+          <a href="#mst">أقل Tree ممتدة MST</a>
+          <a href="#topo-scc">ترتيب Topology و SCC</a>
+          <a href="#greedy">Algorithms الـGreedy Greedy</a>
+          <a href="#dp">الـبرمجة الـديناميكية DP</a>
+          <a href="#ds-search">Searching بهياكل بيانات متقدمة</a>
+          <a href="#patterns">Patterns حل الـمسائل</a>
+        </div>
+      </section>
+
+      <section id="principles" class="card">
+        <h2>مبادئ عامة لاختيار الــAlgorithm</h2>
+        <ul>
+          <li>
+            الـحجم n وحساسية الـTime: لو n كبير جدا تجنب O(n²) قدر الـإمكان.
+          </li>
+          <li>
+            هل الـبيانات مترتبة مسبقا: Binary Search او Insertion Sort لو شبه
+            مترتبة.
+          </li>
+          <li>هل في أوزان سالـبة: استخدم Bellman Ford وليس Dijkstra.</li>
+          <li>
+            هل محتاج استقرار في الـSorting: Merge Sort او Counting Sort وليس
+            Quick او Heap.
+          </li>
+          <li>لو فيه Subproblems بتتكرر: فكر في DP قبل Backtracking.</li>
+          <li>لو ينفع قرار محلي يبقى مثالـي: جرب Greedy مع اثبات بسيط.</li>
+        </ul>
+      </section>
+
+      <section id="complexity" class="card">
+        <h2>جدول الـComplexity الـسريع</h2>
+        <div class="grid">
+          <div>
+            <h3>الـSorting</h3>
+            <table>
+              <tr>
+                <th>الــAlgorithm</th>
+                <th>أفضل</th>
+                <th>متوسط</th>
+                <th>أسوأ</th>
+                <th>Space</th>
+                <th>Stable</th>
+              </tr>
+              <tr>
+                <td>Bubble</td>
+                <td>O(n)</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>نعم</td>
+              </tr>
+              <tr>
+                <td>Insertion</td>
+                <td>O(n)</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>نعم</td>
+              </tr>
+              <tr>
+                <td>Selection</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>لا</td>
+              </tr>
+              <tr>
+                <td>Merge</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n)</td>
+                <td>نعم</td>
+              </tr>
+              <tr>
+                <td>Quick</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n²)</td>
+                <td>O(log n)</td>
+                <td>لا</td>
+              </tr>
+              <tr>
+                <td>Heap</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(1)</td>
+                <td>لا</td>
+              </tr>
+              <tr>
+                <td>Counting</td>
+                <td>O(n + k)</td>
+                <td>O(n + k)</td>
+                <td>O(n + k)</td>
+                <td>O(k)</td>
+                <td>نعم</td>
+              </tr>
+              <tr>
+                <td>Radix</td>
+                <td>O(nk)</td>
+                <td>O(nk)</td>
+                <td>O(nk)</td>
+                <td>O(n + k)</td>
+                <td>نعم</td>
+              </tr>
+              <tr>
+                <td>Bucket</td>
+                <td>O(n + k)</td>
+                <td>O(n + k)</td>
+                <td>O(n²)</td>
+                <td>O(n)</td>
+                <td>يعتمد</td>
+              </tr>
+              <tr>
+                <td>Shell</td>
+                <td>O(n log² n) تقريبا</td>
+                <td>متغير</td>
+                <td>O(n²)</td>
+                <td>O(1)</td>
+                <td>لا</td>
+              </tr>
+              <tr>
+                <td>Timsort</td>
+                <td>O(n)</td>
+                <td>O(n log n)</td>
+                <td>O(n log n)</td>
+                <td>O(n)</td>
+                <td>نعم</td>
+              </tr>
+            </table>
+          </div>
+          <div>
+            <h3>الـSearching في Array</h3>
+            <table>
+              <tr>
+                <th>الــAlgorithm</th>
+                <th>أفضل</th>
+                <th>متوسط</th>
+                <th>أسوأ</th>
+                <th>شرط</th>
+              </tr>
+              <tr>
+                <td>Linear</td>
+                <td>O(1)</td>
+                <td>O(n)</td>
+                <td>O(n)</td>
+                <td>لا يوجد</td>
+              </tr>
+              <tr>
+                <td>Binary</td>
+                <td>O(1)</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>مرتبة</td>
+              </tr>
+              <tr>
+                <td>Jump</td>
+                <td>O(√n)</td>
+                <td>O(√n)</td>
+                <td>O(n)</td>
+                <td>مرتبة</td>
+              </tr>
+              <tr>
+                <td>Interpolation</td>
+                <td>O(1)</td>
+                <td>O(log log n)</td>
+                <td>O(n)</td>
+                <td>توزيع متساوي تقريبا</td>
+              </tr>
+              <tr>
+                <td>Exponential</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>مرتبة</td>
+              </tr>
+              <tr>
+                <td>Fibonacci</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>O(log n)</td>
+                <td>مرتبة</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="muted">ملحوظة: k تعني مدى الـقيم في Counting وRadix.</div>
+      </section>
+
+      <section id="sorting" class="card">
+        <h2>خوارزميات الـSorting - شرح عملي خطوة بخطوة</h2>
+        <p>هنشتغل على مثالـ Array: [7, 3, 5, 2].</p>
+
+        <h3>Bubble Sort</h3>
+        فكرة العمل: بتقارن كل عنصر مع اللي جنبه، ولو ترتيبهم غلط بتبدلهم. بتكرر
+        العملية أكتر من مرة لحد ما العناصر الكبيرة تطلع "تفقّع" لفوق (تروح آخر
+        الليست) والعناصر الصغيرة تنزل تحت.
+        <ol>
+          <li>مقارنة 7 مع 3 ثم تبديلها ← [3, 7, 5, 2]</li>
+          <li>مقارنة 7 مع 5 ثم تبديلها ← [3, 5, 7, 2]</li>
+          <li>
+            مقارنة 7 مع 2 ثم تبديلها ← [3, 5, 2, 7] ونهاية الـجولة الـاولى
+          </li>
+          <li>جولة ثانية: 3 مع 5 لا تبديل. 5 مع 2 تبديل ← [3, 2, 5, 7]</li>
+          <li>جولة ثالـثة: 3 مع 2 تبديل ← [2, 3, 5, 7]. خلاص.</li>
+        </ol>
+        <pre>الـاستقرار: نعم. مناسب للتعليم فقط. استخدمه لو n صغير جدا.</pre>
+
+        <h3>Insertion Sort</h3>
+        فكرة العمل: بتبني الليست المترتبة عنصر عنصر. كل مرة بتاخد عنصر جديد
+        وتحطه في مكانه الصحيح بين العناصر اللي اتفرزت قبل كده.
+        <ol>
+          <li>الـعنصر 3 يدخل قبل 7 ← [3, 7, 5, 2]</li>
+          <li>الـعنصر 5 يدخل قبل 7 ← [3, 5, 7, 2]</li>
+          <li>الـعنصر 2 يزحف حتى الـبداية ← [2, 3, 5, 7]</li>
+        </ol>
+        <pre> ممتاز للArrays شبه الـمترتبة. بسيط وIn-place ومستقر. </pre>
+
+        <h3>Selection Sort</h3>
+        فكرة العمل: تدور على أصغر عنصر (أو أكبر لو بالعكس) في الجزء الغير مرتب
+        وتحطه في أوله، وتكرر لحد ما الليست كلها تترتب.
+        <ol>
+          <li>أصغر عنصر هو 2. تبديل مع أول مكان ← [2, 3, 5, 7]</li>
+          <li>الـباقي بالـفعل مرتب.</li>
+        </ol>
+        <pre> أقل تبديلات لكنه بطيء. غير مستقر. </pre>
+
+        <h3>Merge Sort</h3>
+        فكرة العمل: بتقسم الليست نصين، تفرز كل نص لوحده، وبعدين تدمجهم مع بعض
+        بترتيب.
+        <ol>
+          <li>تقسيم: [7,3] و [5,2] ثم [7][3] و [5][2]</li>
+          <li>دمج [7] و[3] ← [3,7]. دمج [5] و[2] ← [2,5]</li>
+          <li>دمج [3,7] و[2,5] ← [2,3,5,7]</li>
+        </ol>
+        <pre> Complexity ثابت O(n log n) واستقرار ممتاز. يحتاج Space إضافية. </pre>
+
+        <h3>Quick Sort - تقسيم Hoare بسيط</h3>
+        فكرة العمل: بتختار عنصر اسمه "Pivot"، وتقسم الليست لجزئين: أصغر من الـ
+        Pivot وأكبر منه، وتكرر الفرز على كل جزء.
+        <ol>
+          <li>اختيار Pivot مثلا 5</li>
+          <li>تقسيم لعناصر اصغر من 5 وعناصر اكبر من 5</li>
+          <li>تطبيق نفس الـفكرة على كل جزء ثم الـدمج الـمنطقي</li>
+        </ol>
+        <pre> سريع جدا في الـمتوسط. تجنب اختيار Pivot ساذج خصوصا مع بيانات شبه مرتبة. </pre>
+
+        <h3>Heap Sort</h3>
+        فكرة العمل: بتحول الليست لهياكل بيانات اسمها Max-Heap، وتاخد أكبر عنصر
+        وتحطه في آخر الليست، وتعيد بناء الهيب لحد ما تخلص.
+        <ol>
+          <li>بناء Max Heap</li>
+          <li>تبديل الـجذر مع آخر عنصر وتقليص الـهيب خطوة بخطوة</li>
+        </ol>
+        <pre> Complexity O(n log n) وIn-place لكن غير مستقر. </pre>
+
+        <h3>Counting - Radix - Bucket</h3>
+        <ul>
+          <li>
+            Counting: عد الـتكرارات ثم إعادة الـبناء. <br />
+            فكرة العمل: بتحسب عدد مرات تكرار كل قيمة وتحطها في Array مساعد،
+            وبعدها تعيد بناء الليست بالترتيب.
+          </li>
+          <li>
+            Radix: Sorting خانة بخانة باستخدام خوارزمية Stable مثل Counting.
+            <br />
+            فكرة العمل: بيفرز الأرقام خانة خانة (أو الحروف حرف حرف) من الأصغر
+            للأكبر، باستخدام خوارزمية Stable زي Counting Sort.
+          </li>
+          <li>
+            Bucket: توزيع على سلالـ ثم Sorting كل سلة بإدخالـ او Quick حسب
+            الـأحجام.
+            <br />
+            فكرة العمل: بتحط العناصر في "Buckets" بناءً على قيمها، وتفرز كل
+            Bucket لوحده (غالباً بـ Insertion Sort)، وبعدين تجمعهم.
+          </li>
+        </ul>
+      </section>
+
+      <section id="searching" class="card">
+        <h2>خوارزميات الـSearching في الـArrays</h2>
+        <h3>Linear Search</h3>
+        <p>
+          ببساطة امشي على الـعناصر واحد واحد. يصلح لأي بيانات. الـComplexity
+          O(n).
+        </p>
+
+        <h3>Binary Search - نسخة Iterative</h3>
+        فكرة العمل: تقارن مع العنصر في النص:
+        <ul>
+          <li>لو أكبر &rarr; دور في النصف التاني.</li>
+          <li>لو أصغر &rarr; دور في النصف الأول.</li>
+          <li>كرر حتى تلاقي العنصر أو تخلص الليست.</li>
+        </ul>
+
+        </pre>
+        <div class="tip card">
+          شرط ضروري: الـArray مرتبة. الـComplexity O(log n).
+        </div>
+
+        <h3>Jump Search</h3>
+        <p>
+          تقفز بخطوات ثابتة (مثلاً √n) وتدور على المدى اللي فيه العنصر، وبعدين
+          تكمل Linear Search في المدى ده.
+        </p>
+        <ul>
+          <li>تخيلك واقف قدام رف طويل فيه كتب مترتبة.</li>
+          <li>
+            بدل ما تبص على كتاب كتاب، هتمشي بخطوات ثابتة كبيرة (مثلًا كل 5 كتب)
+            لحد ما تلاقي نفسك عديت الكتاب المطلوب.
+          </li>
+          <li>أول ما تعدي، ترجع خطوة خطوة في الجزء اللي عديته لحد ما توصله.</li>
+          <li>الخطوة المناسبة غالبًا = جذر عدد العناصر (√n).</li>
+        </ul>
+
+        <h3>Interpolation Search</h3>
+        <p>
+          الشرط: البيانات تكون موزعة بشكل متساوي تقريباً. <br />
+          فكرة العمل: بدل ما تقسم النص بالنص زي Binary Search، بتتوقع مكان
+          العنصر بناءً على قيمته.
+        </p>
+
+        <h3>Exponential Search</h3>
+        <p>
+          الشرط: الليست مترتبة. <br />
+          فكرة العمل: تبدأ بعنصر واحد، وبعدين تضاعف عدد العناصر اللي بتفحصها (1،
+          2، 4، 8...) لحد ما تتخطى العنصر، وبعدها تستخدم Binary Search على الجزء
+          اللي لقيته.
+        </p>
+        <ul>
+          <li>
+            بتستخدم لما يكون حجم البيانات مش معروف أو البيانات موجودة في مصدر
+            بتقدر تتصفح منه جزئيًا (زي صفحات ويب).
+          </li>
+          <li>
+            تبدأ تدور على أول عنصر، وبعدين العنصر رقم 2، بعدين 4، بعدين 8، 16،
+            وهكذا (مضاعفات 2).
+          </li>
+          <li>
+            أول ما تلاقي إنك عديت الهدف، تستخدم Binary Search في الجزء اللي
+            حددته.
+          </li>
+          <li>كأنك بتوسع مجال البحث تدريجيًا لحد ما تحصر مكان الهدف.</li>
+        </ul>
+
+        <h3>Fibonacci Search</h3>
+        <p>
+          مثل Binary لكن باستخدام أعداد فيبوناتشي لتحديد الـمتصف. مفيد في بعض
+          الـأنظمة لخفض الـمقارنات.
+        </p>
+        <ul>
+          <li>
+            نفس فكرة Binary Search، لكن بدل ما تقسم بالنص، بتقسم المصفوفة بأطوال
+            مأخوذة من متتالية فيبوناتشي (1، 1، 2، 3، 5، 8، 13...).
+          </li>
+          <li>
+            الهدف إنه يقلل المقارنات في بعض أنواع البيانات أو الأنظمة (خصوصًا
+            لما الوصول للعناصر يكون مكلف).
+          </li>
+          <li>مش شائع زي Binary Search، لكنه مفيد في سيناريوهات خاصة.</li>
+        </ul>
+
+        <h3>Searching خاص</h3>
+        <ul>
+          <li>
+            Ternary Search: <br />
+            لو عندك دالة شكلها جبل أو وادي (يعني لها قمة أو قاع وحيد)، بتقسم
+            المجال لثلاث أجزاء بدل اتنين، وبتشيل جزء كامل في كل مرة. تستخدم
+            لإيجاد النقطة العظمى أو الصغرى.
+          </li>
+          <li>
+            Array مرتبة ثم مدوّرة (Rotated Sorted Array): <br />
+            تخيل Array مترتبة لكن اتلفت جزء منها للنهاية، زي [4, 5, 6, 1, 2, 3].
+            بتحدد النصف اللي لسه محافظ على الترتيب وتقرر تدور فيه، وبكده تضيق
+            مجال البحث لحد ما تلاقي العنصر.
+          </li>
+        </ul>
+      </section>
+
+      <section id="graph-traversal" class="card">
+        <h2>BFS و DFS - استكشاف الـجراف</h2>
+        <h3>تمثيل الـجراف</h3>
+        <ul>
+          <li>
+            قائمة الـمجاورين Adjacency List - ممتاز للجرافات الـقليلة الـحواف.
+          </li>
+          <li>Array الـمجاورة Adjacency Matrix - مناسبة لو الـجراف كثيف.</li>
+        </ul>
+
+        <h3>BFS</h3>
+        <ul>
+          <li>
+            فكرة العمل: تخيلك ماشي في حي فيه شوارع ومنازل، وعايز تزور كل البيوت،
+            تبدأ من بيتك، تزور الجيران الأقرب، بعدين الجيران الأبعد، وهكذا. BFS
+            بيشتغل بنفس الفكرة:
+          </li>
+          <li>يبدأ من نقطة البداية.</li>
+          <li>يزور كل الجيران المباشرين (المسافة 1).</li>
+          <li>بعدين يزور جيران الجيران (المسافة 2).</li>
+          <li>بيكرر لحد ما يزور كل العقد (Nodes).</li>
+          <li>الأداة الأساسية: Queue (FIFO).</li>
+          <li>
+            الاستخدامات: إيجاد أقصر مسار في جراف غير موجه (Unweighted Graph)،
+            شبكات التواصل، البحث في خرائط.
+          </li>
+        </ul>
+        <div class="ok card">
+          يضمن أقصر مسافة بعدد الـحواف في الـجراف غير الـموزون. الـComplexity
+          O(V + E).
+        </div>
+
+        <h3>DFS</h3>
+        <ul>
+          <li>
+            فكرة العمل: بدل ما تزور الأقرب، تمشي في طريق واحد لحد الآخر قبل ما
+            ترجع وتتفرع لطريق تاني. DFS:
+            <ul>
+              <li>يبدأ من نقطة البداية.</li>
+              <li>يتعمق في المسار قدر الإمكان قبل الرجوع.</li>
+              <li>يستخدم Stack (سواء صريح أو عن طريق Recursion).</li>
+            </ul>
+          </li>
+          <li>الاستخدامات: اكتشاف الدورات في الجراف، حل الألغاز، ترتيب توبولوجي (Topological Sort).</li>
+          <li>O(V + E).</li>
+        </ul>
+      </section>
+
+      <section id="shortest" class="card">
+        <h2>أقصر مسار في الـجراف</h2>
+        <h3>Dijkstra</h3>
+        <p>أوزان موجبة فقط. استخدم Priority Queue.</p>
+        <h3>Bellman Ford</h3>
+        <p>
+          يتعامل مع الـأوزان الـسالـبة. يكشف الـدورات الـسالـبة بعد تكرار V-1
+          مرات ثم محاولة تحسين اضافية.
+        </p>
+
+        <h3>Floyd Warshall</h3>
+        <p>جميع الـأزواج. Array D بحجم VxV. الـComplexity O(V³).</p>
+
+        <h3>A*</h3>
+        <p>
+          استعمل دالـة تخمين h(n) غير متفائلة. ممتاز للمسارات على الـشبكات مع
+          إحداثيات.
+        </p>
+      </section>
+
+      <section id="mst" class="card">
+        <h2>أقل Tree ممتدة MST</h2>
+        <h3>Kruskal</h3>
+        <p>
+          رتب الـحواف بالـصعود. مر على الـحواف واضف الـحافة الـتي لا تصنع دورة
+          باستخدام Union Find.
+        </p>
+        <h3>Prim</h3>
+        <p>
+          ابدأ من عقدة. كل مرة اضف أقرب حافة تربط Tree الـحالـية بعقدة خارجها.
+          استخدم Priority Queue.
+        </p>
+        <div class="tip card">
+          Union Find DSU: عمليات Find مع Path Compression و Union by Rank تعطي
+          شبه ثابت.
+        </div>
+      </section>
+
+      <section id="topo-scc" class="card">
+        <h2>ترتيب Topology و الــمكونات strongly connected</h2>
+        <h3>Topological Sort</h3>
+        <p>
+          نسخة كاهن Kahn: احسب درجات الــدخول. ادفع الــعقد ذات الــدرجة صفر في
+          طابور. اسحب واحدة وخفض درجات جيرانها. كرر.
+        </p>
+        <h3>SCC</h3>
+        <ul>
+          <li>Kosaraju: DFS ثم عكس الــحواف ثم DFS بترتيب الــانتهاء.</li>
+          <li>Tarjan: DFS واحد مع Low-link واستخدام Stack.</li>
+        </ul>
+      </section>
+
+      <section id="greedy" class="card">
+        <h2>Algorithms الــGreedy Greedy</h2>
+        <ul>
+          <li>
+            Activity Selection: رتب بالــانتهاء الــمبكر ثم اختر كل نشاط لا
+            يتعارض.
+          </li>
+          <li>
+            Interval Partitioning: رتب بالــبداية واستعمل Priority Queue للغرف.
+          </li>
+          <li>Huffman Coding: ابن Tree ضغط بدمج اقل تكرارين كل مرة.</li>
+          <li>
+            Fractional Knapsack: خذ الــاعلى قيمة لكل وزن ثم كسر الــباقي.
+          </li>
+          <li>Kruskal و Prim من أمثلة الـجشع الـصحيحة.</li>
+        </ul>
+        <div class="warn card">
+          اثبت صحة الـجشع بواحدة من: تبادل swap argument او تقليل للحل الـأمثل
+          او خواص الـماترويد.
+        </div>
+      </section>
+
+      <section id="dp" class="card">
+        <h2>الـبرمجة الـديناميكية DP - منهجية تطبيق</h2>
+        <ol>
+          <li>
+            حدد الـحالـة State بدقة. مثالـ LCS: i و j يمثلان اطوالـ الـمقاطع.
+          </li>
+          <li>
+            حدد الـقرارات Transitions. مثالـ LCS: لو الـحرفين متساويين اضف 1
+            وإلا خذ الـاعلى من حالـتين.
+          </li>
+          <li>
+            اكتب الـمعادلة. مثالـ LCS:
+            <div class="formula">
+              dp[i][j] = 1 + dp[i-1][j-1] اذا s1[i-1] == s2[j-1] وإلا
+              max(dp[i-1][j], dp[i][j-1])
+            </div>
+          </li>
+          <li>حدد الـقواعد الـاساسية Base Cases. مثلا dp[0][*] = 0.</li>
+          <li>اختيار Top Down مع Memo او Bottom Up.</li>
+          <li>تحسين الـSpace اذا امكن. مثالـ LCS صفين فقط.</li>
+          <li>استرجاع الـحل عبر parent او تتبع الـقرارات.</li>
+        </ol>
+
+        <h3>امثلة سريعة</h3>
+        <ul>
+          <li>Fibonacci: dp[n] = dp[n-1] + dp[n-2].</li>
+          <li>Coin Change - اقل عدد عملات: dp[x] = 1 + min(dp[x - coin]).</li>
+          <li>
+            0-1 Knapsack: dp[i][w] = max(dp[i-1][w], value[i] + dp[i-1][w -
+            weight[i]]).
+          </li>
+          <li>
+            Edit Distance: dp[i][j] = 1 + min(replace, insert, delete) او لو
+            متساويين بدون زيادة.
+          </li>
+          <li>Matrix Chain: dp[i][j] = min over k من تكلفة الـتقسيم.</li>
+          <li>LIS بطريقتين: O(n²) او O(n log n) باستخدام tails.</li>
+        </ul>
+
+        <h3>تحسينات شائعة</h3>
+        <ul>
+          <li>Monotonic Queue Optimization لمسائل نافذة منزلقة.</li>
+          <li>
+            Divide and Conquer Optimization و Knuth Optimization لمسائل
+            الـتقطيع.
+          </li>
+          <li>Convex Hull Trick لمسائل الـدوالـ الـخطية.</li>
+        </ul>
+      </section>
+
+      <section id="ds-search" class="card">
+        <h2>Searching بهياكل بيانات متقدمة</h2>
+        <ul>
+          <li>
+            Hash Table: متوسط O(1) للSearching والـاضافة. اختار دالـة تجزئة جيدة
+            ومعالـجة تصادم.
+          </li>
+          <li>
+            Binary Search Tree: Searching O(h). حافظ على توازن الـTree مثل AVL
+            او Red Black لضمان O(log n).
+          </li>
+          <li>
+            Trie: Searching في الـكلمات بالـحروف O(L) حيث L طول الـكلمة. مفيد
+            للقواميس والـاقتراحات.
+          </li>
+          <li>
+            Heaps: لاسترجاع الـاعلى او الـادنى بسرعة O(log n) مع الـاضافة
+            والـحذف.
+          </li>
+        </ul>
+      </section>
+
+      <section id="patterns" class="card">
+        <h2>Patterns حل الـمسائل في الـامتحان او الـانترفيو</h2>
+        <ul>
+          <li>
+            Two Pointers: مصفوفتين او نافذة منزلقة للSearching عن مجموع او طول
+            اقصى.
+          </li>
+          <li>Prefix Sums و فرق الـArrays لعمليات الـتحديث الـسريعة.</li>
+          <li>Backtracking لمسائل الـترتيب والـتوليد مع pruning.</li>
+          <li>Bitmask DP لتوزيع الـمهام على اشخاص او حالـات قليلة.</li>
+          <li>Tree DP لحساب قيم على الـشجر مثل الـقطر او اقصى مسار.</li>
+        </ul>
+        <div class="ok card">
+          ابدأ بالـحل الـبسيط ثم حسنه تدريجيا. اكتب حالـات حافة وفسر
+          الـComplexity بوضوح.
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>خلاصة عملية لاختيار الـاداة الـصحيحة</h2>
+        <ul>
+          <li>Sorting سريع عام: Quick Sort. لو عايز استقرار خليك مع Merge.</li>
+          <li>
+            Searching في Array كبيرة مرتبة: Binary. لو الـتوزيع منتظم جدا جرب
+            Interpolation.
+          </li>
+          <li>
+            أقصر مسار: غير موزون BFS. موزون موجب Dijkstra. به سالـب Bellman
+            Ford. كل الـازواج Floyd.
+          </li>
+          <li>
+            MST: جرب Kruskal مع DSU لو الـحواف كثيرة. Prim مناسب مع Priority
+            Queue في الـجراف الـكثيف.
+          </li>
+          <li>مسائل قرار محلي واضح: Greedy مع اثبات بسيط. غير ذلك فكر DP.</li>
+        </ul>
+      </section>
+
+      <footer>
+        صُمم هذا الـمرجع بواسطة الـتهامي. بالـتوفيق في الــITI والـانترفيوهات.
+        <br />
+        تابعني على:
+        <br />
+        <a
+          href="http://www.linkedin.com/in/mahmoud-el-tohamy
+
+"
+          >LinkedIn Profile</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
